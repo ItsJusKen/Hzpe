@@ -1,0 +1,37 @@
+--Make A good website ig
+
+--Document all the things i learnt on here
+	1. Use reactbits.dev to get ideas for effects on the webpage.
+	
+	2. <div>-This is basically a cardboard box that you can use to section parts of the website and edit them separately
+	         and is used in some webpages when scrolling. (ClaudeAI)
+	
+	3. <div class>-Class in here is a simple property that can be attached to a html element to tag it and that same tag
+				   can be used for other html elements in a webpage. Basically used to repeat styles for similar sections.
+	4. <canvas>-The HTML <canvas> element gives you a surface to draw pixels, sprites, and game logic using JavaScript.
+	
+	5. <nav>-The <nav> tag is a semantic element used to define a block of navigation links — typically menus, 
+			 table of contents, or sets of links that help users move around a site.
+	
+	6. < ...scr> and < ...href>- <src> is used to embed a resource directly into the page. The browser fetches and 
+								 replaces/inserts the resource inline. <href> is used to define a link to a resource, 
+								 the browser fetches the resource without replacing the current page.
+
+	7. Taking a deep ahh dive into animations on the webpage but this time it is with css proprties pls pray for me.
+
+	8. Inline styles have a higher priority than an external css :O.
+	
+	9. There are different standards of measuring distance in html "vh" means vertical height "em" means the size of nearby
+	   text.
+	   
+--Notes for the webpage
+	1. Dont think i need to use <div class> for now i'll just learn how to use <div> and maybe make the first section 
+	   because i see a style i would already like to use for the welcome text so i'll use <div id> not <div class>.
+	
+	2. Remember how to use the css {position:fixed} and {position:sticky}
+--Ideas
+	1. Always use claude
+	2. Make it game like (maybe)
+	3. add stuff like milestones
+
+--Ask owner for perm to make it go live and stuff

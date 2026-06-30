@@ -1,0 +1,271 @@
+/* This is inside of the csss*/
+@font-face {
+  font-family: 'Pally';
+  src: url('Pally-Regular.otf') format('opentype');
+}
+
+/* text fade-in animation */
+@keyframes textIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeslide {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeslide-rev {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes bgFadeIn {
+  to { opacity: 1; }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+    --bg:#010013;
+    --accent:#9B5CFF;
+    --accent2:#FF3D71;
+    --text:#F2F0F5;
+    --muted:#6B6B76;
+    --line:#2A2A38;
+  }
+
+*{box-sizing:border-box;}
+
+.hero {
+  position: relative;
+  height: 100vh;        /* full screen height, change to px if you want */
+  overflow: hidden;     /* clips images that go off screen */
+  background: #0d0d1a; /* visible before images load */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* image strip — sits behind everything */
+.ticker-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 0;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0;
+  animation: bgFadeIn 0.5s ease 1.8s forwards; /* waits then fades in */
+}
+
+/* each row of images */
+.ticker-row {
+  display: flex;
+  gap: 12px;
+  width: max-content;   /* lets it stretch as wide as its images */
+}
+
+/* rows just slide, no opacity changes */
+.row1 { animation: fadeslide 22s linear infinite; }
+.row2 { animation: fadeslide-rev 28s linear infinite; }
+.row3 { animation: fadeslide 18s linear infinite; }
+
+/* each individual image */
+.ticker-row img {
+  width: 180px;
+  height: 100px;
+  object-fit: cover;    /* crops image to fill the box */
+  border-radius: 8px;
+  flex-shrink: 0;       /* stops images squishing */
+}
+
+/* dark tint between images and text */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:rgba(1, 0, 19, 0.55); /* raise this number = darker */
+}
+
+#welcome-section {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  background-color:#010013;
+  color: white;
+  width: 30rem;
+  padding: 20px;
+  border-radius: 15px;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: textIn 0.7s ease 0.2s forwards; /* fades in first */
+
+  /* blend all 4 edges */
+  -webkit-mask-image: 
+    linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-composite: source-in;
+
+  mask-image: 
+    linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-composite: intersect;
+}
+
+#About{
+  height: 100vh;
+  background-color: #faf9f6;
+  padding: 8vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#Timeline{
+  height: 100vh;
+  align-content: center;
+}
+
+.tree-wrap{
+    position:relative;
+    height:320px;
+    margin-bottom:8px;
+  }
+
+svg{
+    width:100%;
+    height:100%;
+    overflow:visible;
+  }
+
+.trunk{
+    stroke:var(--line);
+    stroke-width:3;
+  }
+
+.branch-line{
+    stroke:var(--accent);
+    stroke-width:2.5;
+    fill:none;
+    stroke-dasharray:120;
+    stroke-dashoffset:120;
+    transition:stroke-dashoffset .5s ease;
+  }
+.branch-line.grown{ stroke-dashoffset:0; }
+
+.node{
+    fill:var(--bg);
+    stroke:var(--accent2);
+    stroke-width:2.5;
+    opacity:0;
+    transform-box:fill-box;
+    transform-origin:center;
+    transform:scale(.4);
+    transition:opacity .3s ease .5s, transform .3s ease .5s;
+  }
+.node.grown{ opacity:1; transform:scale(1); }
+
+.branch-label{
+    opacity:0;
+    transition:opacity .35s ease .75s;
+  }
+.branch-label.grown{ opacity:1; }
+
+.branch-label .title{
+    font-family:'Pally',sans-serif;
+    font-size:13px;
+    fill:var(--text);
+  }
+.branch-label .desc{
+    font-family:'Pally',sans-serif;
+    font-size:10.5px;
+    fill:var(--muted);
+  }
+
+.nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:24px;
+    margin-top:20px;
+  }
+
+.arrow{
+    background:none;
+    border:1px solid var(--line);
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    color:var(--text);
+    font-size:17px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:border-color .2s, transform .15s;
+  }
+.arrow:hover:not(:disabled){
+    border-color:var(--accent);
+    transform:translateY(-2px);
+  }
+.arrow:disabled{
+    opacity:.3;
+    cursor:default;
+  }
+
+.counter{
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:.08em;
+    min-width:56px;
+    text-align:center;
+  }
+
+@media (prefers-reduced-motion: reduce){
+    .branch-line, .node, .branch-label{ transition:none; }
+  }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.button{
+  height: 10vh;
+  width: 10vh;
+  border-radius: 2rem;
+}
+
+#nav{
+  font-family: Pally, sans-serif;
+  top: 0;
+  z-index: 100;
+  position: sticky;
+  background-color: #010013;
+  color: #faf9f6;
+  height: 2rem;
+  border-bottom: 0.5px solid rgba(250, 249, 246, 1.0); /* subtle separator */
+  border-bottom-left-radius: 1rem ;
+  border-bottom-right-radius: 1rem;
+  padding-left: 2rem;
+  padding-top: 0.25rem ;
+  padding-bottom: 0.25rem ;
+  font-size: 25px;
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+
+#footer{
+  padding: 1rem;
+  align-content: center;
+  background-color: #faf9f6; 
+  color: #010013;  
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  font-family: 'Pally', sans-serif;
+  margin: 0;
+}
